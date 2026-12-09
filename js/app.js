@@ -1398,10 +1398,10 @@
     moveTypeCursor(item.span);
     state.typeIndex++;
 
-    let delay = 30 + Math.random() * 17;
-    if ("，。！？；：、".indexOf(item.character) !== -1) delay += 120;
+    let delay = 140 + Math.random() * 17;
+    if ("，。！？；：、".indexOf(item.character) !== -1) delay += 220;
     const next = state.typeChars[state.typeIndex];
-    if (!next || next.paragraphIndex !== item.paragraphIndex) delay += 190;
+    if (!next || next.paragraphIndex !== item.paragraphIndex) delay += 380;
 
     state.typingTimer = window.setTimeout(typeNextCharacter, delay);
   }
