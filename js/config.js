@@ -33,8 +33,8 @@ window.CARD_CONFIG = {
     "生日快乐坤。"
   ],
   letterClosing: "愿你往后的每一天，都有星光落在肩上。",
-  sender: "一个把星星数给你的人",
-  date: "2026 · 生日",
+  sender: "李佳琪",
+  date: "2026 · 12.9",
 
   // ---------- 结尾星空 ----------
   finalKicker: "HAPPY BIRTHDAY",
