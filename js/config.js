@@ -22,8 +22,8 @@ window.CARD_CONFIG = {
   // ---------- 信件 ----------
   letterKicker: "A LETTER FOR YOUR BIRTHDAY",
   letterRecipient: "亲爱的坤子：",
-  letterTitle: "生日快乐",
-  letterOpening: "见字如面。",
+  // letterTitle: "生日快乐",
+  // letterOpening: "见字如面。",
   letterParagraphs: [
     "坤子，你对我很重要。",
     "面对别的朋友，我相信好和好是交换得来的：你如果向我走一步，我会向前十步；你退一步，我也退十步。我习惯跟着对方的节奏，打开或者守住自己的边界。但对你不一样，你不动，我会走向你；你往后退，我会毫不犹豫拉住你。",
