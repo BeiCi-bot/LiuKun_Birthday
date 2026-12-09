@@ -1398,7 +1398,7 @@
     moveTypeCursor(item.span);
     state.typeIndex++;
 
-    let delay = 140 + Math.random() * 17;
+    let delay = 200 + Math.random() * 17;
     if ("，。！？；：、".indexOf(item.character) !== -1) delay += 220;
     const next = state.typeChars[state.typeIndex];
     if (!next || next.paragraphIndex !== item.paragraphIndex) delay += 380;
