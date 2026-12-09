@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07050f">
+  <meta name="description" content="一封从宇宙寄来的生日信。轻触火漆印，拆开属于你的星光。">
+  <title>致你 · 一封来自宇宙的信</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23e8b07e'/%3E%3Cstop offset='1' stop-color='%23d58db9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M32 4l5.2 20.8L58 30l-20.8 5.2L32 56l-5.2-20.8L6 30l20.8-5.2z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      if (location.protocol !== "file:") {
+        var link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "css/font.css";
+        document.head.appendChild(link);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="aurora aurora--one"></div>
+    <div class="aurora aurora--two"></div>
+    <div class="aurora aurora--three"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+
+  <canvas id="spaceCanvas" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="brandHome" aria-label="回到信的开头">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="4.2" fill="currentColor"/>
+            <ellipse cx="16" cy="16" rx="13" ry="5.1" transform="rotate(-22 16 16)" stroke="currentColor" stroke-width="1.1"/>
+            <circle cx="26.2" cy="9.4" r="1.3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>星 笺</strong>
+          <small>STAR LETTER</small>
+        </span>
+      </a>
+
+      <div class="top-actions">
+        <button class="icon-button sound-button" id="soundToggle" type="button" aria-pressed="false" aria-label="开启背景音乐">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="action-label">音乐</span>
+        </button>
+        <button class="icon-button" id="customizeToggle" type="button" aria-expanded="false" aria-controls="customizer" aria-label="定制这封信">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="16" cy="7" r="2.1" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="8" cy="17" r="2.1" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+          <span class="action-label">定制</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero" aria-labelledby="heroHeading">
+        <div class="coordinate coordinate--left" aria-hidden="true">
+          <span>RA 18h 36m</span>
+          <i></i>
+          <span>DEC +38° 47′</span>
+        </div>
+        <div class="coordinate coordinate--right" aria-hidden="true">
+          <span>CARBON · 0.01%</span>
+          <i></i>
+          <span>STARDUST · 99.99%</span>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow reveal" id="heroEyebrow">A LETTER FROM THE UNIVERSE</p>
+          <h1 class="hero-title reveal" id="heroHeading">
+
+
+            <!-- <span id="heroLine1">把整个宇宙</span>
+            <em id="heroLine2">装进一封信里</em> -->
+          </h1>
+          <p class="hero-sub reveal" id="heroSubtitle">有些祝福，要穿过亿万颗星星，才能抵达你。</p>
+          <div class="hero-signature reveal" aria-hidden="true">
+            <span class="signature-line"></span>
+            <span>EST. 13.8 BILLION YEARS AGO</span>
+          </div>
+        </div>
+
+        <div class="envelope-wrap reveal" id="envelopeWrap" role="button" tabindex="0"
+             aria-label="拆开这封来自宇宙的信">
+          <div class="envelope-halo" aria-hidden="true"></div>
+
+          <div class="envelope" id="envelope">
+            <div class="env-back"></div>
+
+            <div class="letter-peek" aria-hidden="true">
+              <span class="peek-star">✦</span>
+              <span class="peek-line"></span>
+              <span class="peek-line peek-line--short"></span>
+            </div>
+
+            <div class="env-side env-side--left"></div>
+            <div class="env-side env-side--right"></div>
+            <div class="env-pocket"></div>
+
+            <div class="env-to" id="envelopeTo">TO · 亲爱的你</div>
+            <div class="env-monogram" id="envelopeMonogram">A &amp; U</div>
+
+            <div class="env-stamp" aria-hidden="true">
+              <div class="stamp-planet"><i></i></div>
+              <span>POST</span>
+            </div>
+
+            <div class="env-flap">
+              <div class="flap-lining"></div>
+            </div>
+
+            <button class="wax-seal" id="waxSeal" type="button" aria-label="拆开信封">
+              <span class="seal-edge"></span>
+              <span class="seal-face">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M24 35.5S10.5 27.4 10.5 18.6c0-4.1 3.2-7.1 7-7.1 2.8 0 5.2 1.6 6.5 4.2 1.3-2.6 3.7-4.2 6.5-4.2 3.8 0 7 3 7 7.1C37.5 27.4 24 35.5 24 35.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                  <path d="M24 8v5M24 35v5M8 24h5M35 24h5" stroke="currentColor" stroke-width=".8" opacity=".55"/>
+                </svg>
+              </span>
+              <span class="seal-shine"></span>
+            </button>
+
+            <div class="envelope-spark envelope-spark--one" aria-hidden="true">✦</div>
+            <div class="envelope-spark envelope-spark--two" aria-hidden="true">✧</div>
+          </div>
+
+          <p class="open-hint" id="openHint">
+            <span class="pulse-ring" aria-hidden="true"></span>
+            轻触火漆印 · 拆开这封信
+          </p>
+        </div>
+
+        <div class="hero-foot" aria-hidden="true">
+          <span>ONE LETTER</span>
+          <span class="foot-dot"></span>
+          <span>ONE UNIVERSE</span>
+          <span class="foot-dot"></span>
+          <span>FOR YOU</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 背景上的信 ==================== -->
+  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="letterTitle" aria-hidden="true">
+    <div class="reader-backdrop" id="readerBackdrop"></div>
+
+    <div class="reader-tools">
+      <button class="reader-tool sound-button" id="readerSound" type="button" aria-pressed="false" aria-label="开启背景音乐">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="reader-tool reader-close" id="readerClose" type="button" aria-label="合上这封信">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <article class="letter-card" id="letterCard">
+      <div class="letter-inner">
+        <header class="letter-head">
+          <p class="letter-kicker" id="letterKicker">A LETTER FOR YOUR BIRTHDAY</p>
+          <div class="letter-ornament" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+          <p class="letter-recipient" id="letterRecipient">亲爱的你：</p>
+          <h2 class="letter-title" id="letterTitle">生日快乐</h2>
+          <p class="letter-opening" id="letterOpening">见字如面。</p>
+        </header>
+
+        <div class="letter-body" id="letterBody"></div>
+        <p class="letter-closing" id="letterClosing">愿你往后的每一天，都有星光落在肩上。</p>
+
+        <footer class="letter-foot">
+          <div class="letter-signature">
+            <span class="signature-caption">WITH ALL THE STARS</span>
+            <span class="signature-name" id="sender">一个把星星数给你的人</span>
+          </div>
+          <span class="letter-date" id="letterDate">2026 · 生日</span>
+        </footer>
+
+        <div class="letter-actions" id="letterActions">
+          <button class="primary-button" id="acceptButton" type="button">
+            <span>收下这份祝福</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="text-button" id="foldButton" type="button">把信轻轻合上</button>
+        </div>
+      </div>
+    </article>
+
+    <span class="type-cursor" id="typeCursor" aria-hidden="true"></span>
+  </div>
+
+  <!-- ==================== 结尾：粒子文字 ==================== -->
+  <section class="finale" id="finale" aria-hidden="true">
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <div class="finale-copy">
+      <p class="finale-kicker" id="finalKicker">HAPPY BIRTHDAY</p>
+      <p class="finale-line" id="finalLine">愿所有美好，都如期而至。</p>
+      <p class="finale-hint" id="finalHint">星光会记得，今天是为你而来的。</p>
+      <div class="finale-actions">
+        <button class="ghost-button" id="replayButton" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4.5 9.5A8 8 0 1 1 4 14M4.5 5v4.5H9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          再看一遍
+        </button>
+        <button class="ghost-button" id="finalCustomize" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M13.5 7.5l3 3" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+          <!-- 写下我的版本 -->
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 定制面板 ==================== -->
+  <aside class="customizer" id="customizer" aria-hidden="true" aria-labelledby="customizerTitle">
+    <div class="customizer-head">
+      <div>
+        <p class="panel-eyebrow">MAKE IT YOURS</p>
+        <h2 id="customizerTitle">定制这封信</h2>
+      </div>
+      <button class="panel-close" id="customizerClose" type="button" aria-label="关闭定制面板">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="customizer-body">
+      <p class="panel-note">改完点「应用」，这一页会立刻变成你的版本。设置会保存在本机浏览器里。</p>
+
+      <fieldset class="theme-field">
+        <legend>选择星云</legend>
+        <div class="theme-grid" id="themeGrid">
+          <button class="theme-swatch is-active" type="button" data-theme="violet" aria-pressed="true">
+            <span style="--swatch-a:#0b0718;--swatch-b:#9b7cff;--swatch-c:#e8b07e"></span>
+            <em>星云紫</em>
+          </button>
+          <button class="theme-swatch" type="button" data-theme="rose" aria-pressed="false">
+            <span style="--swatch-a:#16070d;--swatch-b:#d9819b;--swatch-c:#efc7a3"></span>
+            <em>玫瑰金</em>
+          </button>
+          <button class="theme-swatch" type="button" data-theme="midnight" aria-pressed="false">
+            <span style="--swatch-a:#030a16;--swatch-b:#559ad8;--swatch-c:#b9e7ff"></span>
+            <em>午夜蓝</em>
+          </button>
+          <button class="theme-swatch" type="button" data-theme="champagne" aria-pressed="false">
+            <span style="--swatch-a:#0c0a07;--swatch-b:#c5a25f;--swatch-c:#f4dfb3"></span>
+            <em>香槟金</em>
+          </button>
+        </div>
+      </fieldset>
+
+      <div class="field-row">
+        <label class="field">
+          <span>收信人</span>
+          <input id="fieldRecipient" name="letterRecipient" type="text" autocomplete="off" maxlength="24">
+        </label>
+        <label class="field">
+          <span>落款</span>
+          <input id="fieldSender" name="sender" type="text" autocomplete="off" maxlength="30">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>信封上的称呼</span>
+        <input id="fieldEnvelopeTo" name="envelopeTo" type="text" autocomplete="off" maxlength="28">
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span>标题第一行</span>
+          <input id="fieldHeroLine1" name="heroLine1" type="text" autocomplete="off" maxlength="18">
+        </label>
+        <label class="field">
+          <span>标题第二行</span>
+          <input id="fieldHeroLine2" name="heroLine2" type="text" autocomplete="off" maxlength="18">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>开场白</span>
+        <input id="fieldHeroSubtitle" name="heroSubtitle" type="text" autocomplete="off" maxlength="60">
+      </label>
+
+      <label class="field">
+        <span>信件标题</span>
+        <input id="fieldLetterTitle" name="letterTitle" type="text" autocomplete="off" maxlength="18">
+      </label>
+
+      <label class="field">
+        <span>正文（空行分段）</span>
+        <textarea id="fieldParagraphs" name="letterParagraphs" rows="7" maxlength="800"></textarea>
+      </label>
+
+      <label class="field">
+        <span>结尾祝福</span>
+        <textarea id="fieldClosing" name="letterClosing" rows="2" maxlength="120"></textarea>
+      </label>
+
+      <label class="field">
+        <span>日期</span>
+        <input id="fieldDate" name="date" type="text" autocomplete="off" maxlength="24">
+      </label>
+
+      <label class="field">
+        <span>星空粒子文字</span>
+        <input id="fieldCelebration" name="celebrationText" type="text" autocomplete="off" maxlength="12">
+      </label>
+
+      <label class="field">
+        <span>最后一句话</span>
+        <input id="fieldFinalLine" name="finalLine" type="text" autocomplete="off" maxlength="60">
+      </label>
+
+      <div class="panel-actions">
+        <button class="primary-button primary-button--small" id="applyCustomize" type="button">应用到贺卡</button>
+        <button class="text-button" id="resetCustomize" type="button">恢复默认</button>
+      </div>
+      <p class="panel-tip">想改背景、粒子密度或音乐？打开 <code>js/config.js</code> 继续编辑。</p>
+    </div>
+  </aside>
+  <div class="panel-scrim" id="panelScrim"></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">这封信需要 JavaScript 才能展开，请换一个浏览器再试。</div>
+  </noscript>
+
+  <script src="vendor/particle-bubbles.global.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
